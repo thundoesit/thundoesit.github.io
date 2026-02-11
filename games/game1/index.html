@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Demo Game</title>
+  <style>
+    body{font-family:Arial;background:#0a0a0a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0}
+    button{padding:12px 18px;font-size:16px;border-radius:8px;border:none;cursor:pointer}
+    #score{margin-top:12px}
+  </style>
+</head>
+<body>
+  <h2>Simple Clicker (saves progress)</h2>
+  <button id="btn">Click me</button>
+  <div id="score">Score: 0</div>
+
+  <script>
+    // load value
+    let score = parseInt(localStorage.getItem('demo-score') || '0', 10);
+    const scoreEl = document.getElementById('score');
+    const btn = document.getElementById('btn');
+    function update(){ scoreEl.textContent = 'Score: ' + score; }
+    btn.addEventListener('click', ()=>{
+      score += 1;
+      localStorage.setItem('demo-score', String(score));
+      update();
+    });
+    update();
+  </script>
+</body>
+</html>

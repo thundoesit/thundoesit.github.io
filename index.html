@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Game Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="container">
+    <h1>My Game Portal</h1>
+
+    <div class="grid" id="grid">
+      <!-- Game cards -->
+      <div class="game" onclick="loadGame('games/game1/index.html')">
+        <img src="https://via.placeholder.com/150" alt="game thumb">
+        <div class="title">Demo Game</div>
+      </div>
+    </div>
+
+    <div class="viewer">
+      <iframe id="gameFrame" src="" sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
